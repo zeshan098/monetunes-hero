@@ -1,7 +1,19 @@
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { BlogPage } from './pages/BlogPage';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { PricingPage } from './pages/PricingPage';
+
 export function App() {
   return (
-    <main className="mx-auto max-w-7xl px-6 pt-36">
-      <h1 className="text-7xl font-extrabold tracking-tight">Monetunes</h1>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="pricing" element={<PricingPage />} />
+        <Route path="blog" element={<BlogPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }

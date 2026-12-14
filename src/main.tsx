@@ -6,13 +6,20 @@ import '@fontsource/inter/latin-800.css';
 import './styles/index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
+import { ROUTER_FUTURE } from './routerFuture';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element in index.html');
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <HelmetProvider>
+      <BrowserRouter future={ROUTER_FUTURE}>
+        <App />
+      </BrowserRouter>
+    </HelmetProvider>
   </StrictMode>,
 );
