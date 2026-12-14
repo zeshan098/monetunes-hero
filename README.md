@@ -25,7 +25,7 @@ A rebuild of the [monetunes.com](https://www.monetunes.com) homepage hero, writt
 
 ## Lighthouse
 
-[PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-monetunes-hero-test-vercel-app/irirjwfi1qefm8u4um9s6j?form_factor=mobile), mobile, run on Google's servers on 14 December 2026: **Performance 100, Accessibility 100, Best Practices 100, SEO 100** (First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0).
+[PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-monetunes-hero-rebuild-vercel-app/oai6u6rrsoi2tpwjonk4s9?form_factor=mobile), mobile, run on Google's servers on 14 December 2026: **Performance 100, Accessibility 100, Best Practices 100, SEO 100** (First Contentful Paint 1.4 s, Largest Contentful Paint 1.4 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0).
 
 Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), same day:
 
