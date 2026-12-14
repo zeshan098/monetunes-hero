@@ -57,7 +57,7 @@ npm install
 npm run dev        # dev server on http://localhost:5173
 npm run build      # type check, client build, server build, prerender into dist/
 npm run preview    # serve dist/ on http://localhost:4173 the way Vercel does
-npm test           # unit tests and prerender tests
+npm test           # unit, component and prerender tests
 npm run lint
 npm run typecheck
 ```
