@@ -5,6 +5,8 @@ import { SearchForm } from './SearchForm';
 import { SocietyStrip } from './SocietyStrip';
 
 const HERO_TITLE_ID = 'hero-title';
+const ENTRANCE = 'motion-safe:animate-fade-up';
+const entranceDelay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 export function Hero() {
   return (
@@ -20,14 +22,17 @@ export function Hero() {
                 >
                   Find royalties you’re <span className="text-accent-brand">owed</span>.
                 </h1>
-                <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-fg-secondary md:mt-7 md:text-lg">
+                <p
+                  className={`mt-6 max-w-[48ch] text-base leading-relaxed text-fg-secondary md:mt-7 md:text-lg ${ENTRANCE}`}
+                  style={entranceDelay(80)}
+                >
                   Monetunes scans 200+ collection societies to find black box royalties that belong to you. Keep
                   100% ownership.
                 </p>
-                <div className="mt-8 max-w-xl">
+                <div className={`mt-8 max-w-xl ${ENTRANCE}`} style={entranceDelay(160)}>
                   <SearchForm />
                 </div>
-                <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-x-3">
+                <div className={`mt-6 flex flex-wrap items-center gap-2 sm:gap-x-3 ${ENTRANCE}`} style={entranceDelay(240)}>
                   <span className="text-sm text-fg-secondary">Label, publisher or manager?</span>
                   <BookDemoDialog
                     trigger={
@@ -43,7 +48,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-          <SocietyStrip />
+          <SocietyStrip className={ENTRANCE} />
         </div>
       </div>
     </section>

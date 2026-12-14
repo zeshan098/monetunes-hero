@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
+import { MotionProvider } from './motion/MotionProvider';
 import { ROUTER_FUTURE } from './routerFuture';
 
 const container = document.getElementById('root');
@@ -18,7 +19,9 @@ createRoot(container).render(
   <StrictMode>
     <HelmetProvider>
       <BrowserRouter future={ROUTER_FUTURE}>
-        <App />
+        <MotionProvider>
+          <App />
+        </MotionProvider>
       </BrowserRouter>
     </HelmetProvider>
   </StrictMode>,
