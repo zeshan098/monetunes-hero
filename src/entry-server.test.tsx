@@ -14,7 +14,7 @@ describe.each(Object.entries(PAGES))('prerendered %s page', (name, page) => {
   const url = absoluteUrl(page.path);
 
   it('sets its own title and description', () => {
-    expect(head).toContain(`<title data-rh="true">${page.title}</title>`);
+    expect(head).toContain(`<title>${page.title}</title>`);
     expect(head).toContain(`name="description" content="${page.description}"`);
   });
 
@@ -35,7 +35,7 @@ describe('prerendered 404 page', () => {
   const { head } = render(NOT_FOUND_PATH);
 
   it('is noindex and has no canonical', () => {
-    expect(head).toContain(`<title data-rh="true">${NOT_FOUND_PAGE.title}</title>`);
+    expect(head).toContain(`<title>${NOT_FOUND_PAGE.title}</title>`);
     expect(head).toContain('name="robots" content="noindex"');
     expect(head).not.toContain('rel="canonical"');
   });

@@ -29,6 +29,9 @@ export function render(url: string): RenderedPage {
 
   const { helmet } = helmetContext;
   if (!helmet) throw new Error(`No head tags were collected while rendering ${url}`);
-  const head = [helmet.title, helmet.meta, helmet.link].map((tags) => tags.toString()).join('\n    ');
+  // Helmet sets the title through document.title, so the title tag does not need its
+  // data-rh marker; dropping it keeps the HTML greppable as a plain <title>.
+  const title = helmet.title.toString().replace('<title data-rh="true">', '<title>');
+  const head = [title, helmet.meta.toString(), helmet.link.toString()].join('\n    ');
   return { html, head };
 }
