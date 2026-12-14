@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { Nav } from './nav/Nav';
 
 export const MAIN_CONTENT_ID = 'main-content';
 
@@ -11,6 +12,7 @@ export function Layout() {
       >
         Skip to content
       </a>
+      <Nav />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="focus:outline-none">
         <Outlet />
       </main>
