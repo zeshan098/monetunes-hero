@@ -18,15 +18,15 @@ At 1440, 1280, 768 and 375px every hero element (logo, nav links, heading, subti
 
 ## Lighthouse
 
-Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), 14 December 2026. Three runs, all identical scores:
+Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), 14 December 2026:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| `/` mobile | 100 | 100 | 100 | 100 |
+| `/` mobile (4 runs) | 100, 100, 100, 99 | 100 | 100 | 100 |
 | `/` desktop | 100 | 100 | 100 | 100 |
 | `/pricing` mobile | 100 | 100 | 100 | 100 |
 
-Mobile `/`: First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 80 ms, Cumulative Layout Shift 0.
+Mobile `/`: First Contentful Paint 0.9–1.2 s, Largest Contentful Paint 0.9–1.2 s (the headline text), Total Blocking Time 80–90 ms, Cumulative Layout Shift 0 in every run. The 99 was the run where the first paint took 1.2 s on the network.
 
 ## SEO proof
 
