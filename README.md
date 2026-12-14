@@ -56,6 +56,30 @@ How it works:
 
 Routes and their tags live in one typed file, `src/config/seo.ts`. A test (`src/entry-server.test.tsx`) renders every route and checks its title, description, canonical, `og:url` and Twitter tags.
 
+## What I'd fix first on monetunes.com
+
+Measured on the live homepage on 14 December 2026 with Lighthouse and [PageSpeed Insights](https://pagespeed.web.dev/analysis/https-www-monetunes-com/adk4ebxnk8k0skx5az6lxi?form_factor=mobile) (mobile). Lab scores move a little between runs.
+
+1. **Every marketing page shares the homepage title and share preview.**
+   - **Evidence:** the ~150 pages in `sitemap-pages.xml` (pricing, every blog post, use-case pages) all send Google and link previews the homepage title and description.
+   - **Fix:** prerender each page's own tags at build time, as this demo does: open `view-source:https://monetunes-hero-test.vercel.app/pricing`.
+
+2. **The homepage is heavy and slower than it should be on phones.**
+   - **Evidence:** it downloads 6.4 MB, mostly full-size artist photos (one 3644px JPEG alone is 2.1 MB) and 1080px logo PNGs; Lighthouse Performance ranges from 72 to 86 between runs, with the main content appearing at up to 3.1 s, about 1 MB of possible image savings and ~370 KB of JavaScript the page never uses.
+   - **Fix:** request images from Contentful at the size they're shown and as WebP (its image URLs take `?w=` and `fm=webp`), use SVG or small WebP logos, and split out unused code, aiming for the main content under 1.5 s on every run.
+
+3. **Third-party scripts block the main thread.**
+   - **Evidence:** Intercom, Google Tag Manager and the accessibility widget block the main thread for about 400 ms while the page loads.
+   - **Fix:** load them after the page is interactive, still waiting for cookie consent where it applies.
+
+4. **The hero breaks on tablet and phone.**
+   - **Evidence:** on tablet the headline wraps over four lines, the diagram floats in a corner and the accessibility button sits over the text; on phones the diagram is hidden.
+   - **Fix:** done in this demo; see [Before and after](#before-and-after).
+
+5. **Quick wins.**
+   - **Evidence:** a failing request (403) logs a console error on every load, one link just says "Learn more" (SEO 92), and ~200 KB of files have no cache headers, so they're downloaded again on every visit.
+   - **Fix:** remove or repair the failing request, give the link descriptive text (SEO 92 → 100), and cache static files for a year, as this demo's `vercel.json` does.
+
 ## Run it
 
 Node 22.12 or newer.
