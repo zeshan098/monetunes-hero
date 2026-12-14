@@ -21,6 +21,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/entry-server.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['scripts/**/*.js', '*.config.js'],
     extends: [js.configs.recommended],
     languageOptions: {
