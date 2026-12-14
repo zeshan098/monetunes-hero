@@ -1,5 +1,6 @@
 import { BookDemoDialog } from '../BookDemoDialog';
 import { buttonClasses } from '../ui/button';
+import { HubDiagram } from './HubDiagram';
 import { SearchForm } from './SearchForm';
 import { SocietyStrip } from './SocietyStrip';
 
@@ -37,7 +38,9 @@ export function Hero() {
                   />
                 </div>
               </div>
-              <div className="hidden self-start md:block md:pt-2" />
+              <div className="hidden self-start md:block md:pt-2">
+                <HubDiagram />
+              </div>
             </div>
           </div>
           <SocietyStrip />
