@@ -42,19 +42,27 @@ export const HUB_NODES: { left: HubColumn; right: HubColumn } = {
   ],
 };
 
-const square = (name: string, src: string): SocietyLogo => ({ name, src, width: 160, height: 160 });
+/** Strip logos are trimmed white artwork exported at one height, twice the desktop display size. */
+export const STRIP_LOGO_HEIGHT_PX = 72;
+
+const stripLogo = (name: string, src: string, width: number): SocietyLogo => ({
+  name,
+  src,
+  width,
+  height: STRIP_LOGO_HEIGHT_PX,
+});
 
 export const STRIP_SOCIETIES: readonly SocietyLogo[] = [
-  square('AACIMH', aacimh),
-  square('ABRAMUS', abramus),
-  square('ACAM', acam),
-  square('ACDAM', acdam),
-  square('ACUM', acum),
-  square('ADDAF', addaf),
-  square('AEI-GUATEMALA', aeiGuatemala),
-  square('AGADU', agadu),
-  { name: 'AKKA-LAA', src: akkaLaa, width: 155, height: 111 },
-  { name: 'AKM', src: akm, width: 155, height: 151 },
-  square('ALBAUTOR', albautor),
-  square('AMAR', amar),
+  stripLogo('AACIMH', aacimh, 58),
+  stripLogo('ABRAMUS', abramus, 69),
+  stripLogo('ACAM', acam, 72),
+  stripLogo('ACDAM', acdam, 158),
+  stripLogo('ACUM', acum, 73),
+  stripLogo('ADDAF', addaf, 50),
+  stripLogo('AEI-GUATEMALA', aeiGuatemala, 79),
+  stripLogo('AGADU', agadu, 66),
+  stripLogo('AKKA-LAA', akkaLaa, 202),
+  stripLogo('AKM', akm, 330),
+  stripLogo('ALBAUTOR', albautor, 358),
+  stripLogo('AMAR', amar, 220),
 ];

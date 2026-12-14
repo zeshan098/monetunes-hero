@@ -10,7 +10,7 @@ function LogoRow({ decorative }: { decorative: boolean }) {
       className="flex shrink-0 items-center"
     >
       {STRIP_SOCIETIES.map((society) => (
-        <li key={society.name} className="flex h-14 w-[148px] shrink-0 items-center justify-center md:h-20 md:w-[178px]">
+        <li key={society.name} className="flex h-14 shrink-0 items-center justify-center px-6 md:h-20 md:px-9">
           <img
             src={society.src}
             alt={decorative ? '' : `${society.name} logo`}
@@ -18,7 +18,7 @@ function LogoRow({ decorative }: { decorative: boolean }) {
             height={society.height}
             loading="lazy"
             decoding="async"
-            className="h-auto max-h-full w-auto max-w-full object-contain opacity-70 transition-opacity duration-150 hover:opacity-100"
+            className="h-7 w-auto max-w-[96px] object-contain opacity-70 transition-opacity duration-150 hover:opacity-100 md:h-9 md:max-w-[124px]"
           />
         </li>
       ))}
