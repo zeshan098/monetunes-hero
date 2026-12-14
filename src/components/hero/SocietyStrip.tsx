@@ -1,0 +1,43 @@
+import { STRIP_SOCIETIES } from '@/config/societies';
+
+function LogoRow({ decorative }: { decorative: boolean }) {
+  return (
+    <ul
+      aria-label={decorative ? undefined : 'Collection societies we reconcile with'}
+      aria-hidden={decorative || undefined}
+      className="flex shrink-0 items-center"
+    >
+      {STRIP_SOCIETIES.map((society) => (
+        <li key={society.name} className="flex h-14 w-[148px] shrink-0 items-center justify-center md:h-20 md:w-[178px]">
+          <img
+            src={society.src}
+            alt={decorative ? '' : `${society.name} logo`}
+            width={society.width}
+            height={society.height}
+            loading="lazy"
+            decoding="async"
+            className="h-auto max-h-full w-auto max-w-full object-contain opacity-70 transition-opacity duration-150 hover:opacity-100"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SocietyStrip() {
+  return (
+    <div className="shrink-0 overflow-hidden border-t border-fg-primary/[0.08] pb-10 pt-7 md:pb-16">
+      <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-fg-secondary">
+        We reconcile across 200+ societies
+      </p>
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-canvas md:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-canvas md:w-32" />
+        <div className="flex w-max">
+          <LogoRow decorative={false} />
+          <LogoRow decorative />
+        </div>
+      </div>
+    </div>
+  );
+}
