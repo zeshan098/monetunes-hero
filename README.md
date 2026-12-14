@@ -18,7 +18,9 @@ At 1440, 1280, 768 and 375px every hero element (logo, nav links, heading, subti
 
 ## Lighthouse
 
-Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), 14 December 2026:
+[PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-monetunes-hero-rebuild-vercel-app/oai6u6rrsoi2tpwjonk4s9?form_factor=mobile), mobile, run on Google's servers on 14 December 2026: **Performance 100, Accessibility 100, Best Practices 100, SEO 100** (First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0).
+
+Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), same day:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
