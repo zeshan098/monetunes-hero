@@ -31,15 +31,15 @@ export function SocietyStrip({ className = '' }: { className?: string }) {
 
   return (
     <div className={`shrink-0 overflow-hidden border-t border-fg-primary/[0.08] pb-10 pt-7 md:pb-16 ${className}`}>
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-fg-secondary">
+      <div className="relative mb-4">
+        <p className="pr-7 text-[11px] font-medium uppercase tracking-[0.2em] text-fg-secondary">
           We reconcile across 200+ societies
         </p>
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}
           aria-label={paused ? 'Play logo carousel' : 'Pause logo carousel'}
-          className="-my-1.5 inline-flex size-6 items-center justify-center rounded text-fg-muted transition-colors hover:text-fg-primary motion-reduce:hidden"
+          className="absolute right-0 top-1/2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded text-fg-muted transition-colors hover:text-fg-primary motion-reduce:hidden"
         >
           {paused ? <Play className="size-3" aria-hidden="true" /> : <Pause className="size-3" aria-hidden="true" />}
         </button>
