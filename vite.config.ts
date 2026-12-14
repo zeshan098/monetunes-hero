@@ -8,6 +8,10 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  build: {
+    // Keep logos as cacheable files instead of base64 inside the JS bundle.
+    assetsInlineLimit: 0,
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],

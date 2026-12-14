@@ -48,9 +48,8 @@ export function SocietyStrip({ className = '' }: { className?: string }) {
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-canvas md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-canvas md:w-32" />
         <div
-          className={`flex w-max motion-safe:animate-marquee group-hover:[animation-play-state:paused] ${
-            paused ? '[animation-play-state:paused]' : ''
-          }`}
+          className="flex w-max motion-safe:animate-marquee group-hover:[animation-play-state:paused]"
+          style={paused ? { animationPlayState: 'paused' } : undefined}
         >
           <LogoRow decorative={false} />
           <LogoRow decorative />
