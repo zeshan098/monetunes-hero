@@ -11,10 +11,10 @@ const entranceDelay = (ms: number) => ({ animationDelay: `${ms}ms` });
 export function Hero() {
   return (
     <section aria-labelledby={HERO_TITLE_ID} className="relative bg-canvas">
-      <div className="flex min-h-[calc(100dvh-80px)] flex-col md:min-h-[calc(100dvh-96px)]">
+      <div className="flex flex-col lg:min-h-[calc(100dvh-96px)]">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6">
-          <div className="flex flex-1 flex-col justify-center pb-10 pt-20 md:pt-32 lg:pt-36">
-            <div className="grid gap-10 md:grid-cols-2 xl:gap-16">
+          <div className="flex flex-1 flex-col pb-10 pt-24 md:pt-28 lg:justify-center lg:pt-36">
+            <div className="grid gap-10 md:gap-12 lg:grid-cols-2 lg:gap-10 xl:gap-16">
               <div>
                 <h1
                   id={HERO_TITLE_ID}
@@ -43,7 +43,7 @@ export function Hero() {
                   />
                 </div>
               </div>
-              <div className="hidden self-start md:block md:pt-2">
+              <div className="mx-auto w-full max-w-[600px] lg:mx-0 lg:max-w-none lg:self-start lg:pt-2">
                 <HubDiagram />
               </div>
             </div>

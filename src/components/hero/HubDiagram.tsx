@@ -12,6 +12,15 @@ const ROW_Y = [200, 318, 436] as const;
 const RAIL_GRADIENT_ID = 'hub-rail';
 const GLOW_FILTER_ID = 'hub-glow';
 
+// Below the desktop layout the diagram renders smaller, so lines and pulses get heavier
+// strokes and the rails more opacity to stay clearly visible.
+const RAIL_WIDTH = '[stroke-width:2.75] md:[stroke-width:2] lg:[stroke-width:1.5]';
+const RAIL_EDGE_OPACITY = '[stop-opacity:0.3] lg:[stop-opacity:0.14]';
+const RAIL_MIDDLE_OPACITY = '[stop-opacity:0.5] lg:[stop-opacity:0.34]';
+const NODE_RING_WIDTH = '[stroke-width:1.5] lg:[stroke-width:1]';
+const PULSE_CORE_WIDTH = '[stroke-width:3] lg:[stroke-width:2]';
+const PULSE_HALO_WIDTH = '[stroke-width:8] lg:[stroke-width:6]';
+
 const PULSE_LENGTH = 0.22;
 const PULSE_EASE = [0.45, 0, 0.3, 1] as const;
 const FIRST_PULSE_DELAY_S = 1.2;
@@ -93,16 +102,16 @@ export function HubDiagram() {
     >
       <defs>
         <linearGradient id={RAIL_GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="459" y1="0" x2="787" y2="0">
-          <stop offset="0" stopColor="#FAFAFA" stopOpacity="0.14" />
-          <stop offset="0.5" stopColor="#FAFAFA" stopOpacity="0.34" />
-          <stop offset="1" stopColor="#FAFAFA" stopOpacity="0.14" />
+          <stop offset="0" stopColor="#FAFAFA" className={RAIL_EDGE_OPACITY} />
+          <stop offset="0.5" stopColor="#FAFAFA" className={RAIL_MIDDLE_OPACITY} />
+          <stop offset="1" stopColor="#FAFAFA" className={RAIL_EDGE_OPACITY} />
         </linearGradient>
         <filter id={GLOW_FILTER_ID} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="16" />
         </filter>
       </defs>
 
-      <g stroke={`url(#${RAIL_GRADIENT_ID})`} strokeWidth="1.5" strokeLinecap="round">
+      <g stroke={`url(#${RAIL_GRADIENT_ID})`} strokeLinecap="round" className={RAIL_WIDTH}>
         {SPOKES.map((spoke) => (
           <path
             key={spoke.id}
@@ -127,7 +136,7 @@ export function HubDiagram() {
             animate={motionAllowed ? { y: [0, -FLOAT_PX, 0] } : undefined}
             transition={{ duration: 5 + spoke.order * 0.6, ease: 'easeInOut', repeat: Infinity, delay: spoke.order * 0.4 }}
           >
-            <circle r={NODE.radius} className="fill-fg-primary/[0.04] stroke-fg-primary/[0.18]" strokeWidth="1" />
+            <circle r={NODE.radius} className={`fill-fg-primary/[0.04] stroke-fg-primary/[0.18] ${NODE_RING_WIDTH}`} />
             {motionAllowed && <DepartFlash flow={spoke.flow} />}
             <NodeContent node={spoke.node} />
           </m.g>
@@ -199,8 +208,8 @@ function Pulse({ spoke }: { spoke: Spoke }) {
       animate={{ opacity: [0, 1, 1, 0, 0] }}
       transition={{ ...cycle, times: [0, flow.travel * 0.2, flow.travel * 0.8, flow.travel, 1] }}
     >
-      <m.path d={spoke.path} strokeWidth="6" className="opacity-25" {...travel} />
-      <m.path d={spoke.path} strokeWidth="2" {...travel} />
+      <m.path d={spoke.path} className={`opacity-25 ${PULSE_HALO_WIDTH}`} {...travel} />
+      <m.path d={spoke.path} className={PULSE_CORE_WIDTH} {...travel} />
     </m.g>
   );
 }

@@ -44,7 +44,7 @@ export function SearchForm() {
 
   return (
     <form role="search" aria-label="Find your royalties" noValidate onSubmit={handleSubmit}>
-      <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <label htmlFor={inputId} className="sr-only">
             Artist name or Spotify link
