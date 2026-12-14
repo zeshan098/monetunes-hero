@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Monetunes',
-  url: 'https://monetunes-hero-test.vercel.app',
+  url: 'https://monetunes-hero-rebuild.vercel.app',
   liveSiteUrl: 'https://www.monetunes.com',
   appUrl: 'https://app.monetunes.com',
   ogImage: {

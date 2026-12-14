@@ -2,7 +2,7 @@
 
 A rebuild of the [monetunes.com](https://www.monetunes.com) homepage hero, written to drop into the Monetunes codebase: React 18, TypeScript, Vite, Tailwind CSS 3, Radix UI, Framer Motion, React Router 6 and react-helmet-async, the same versions the live bundle ships.
 
-- **Live:** https://monetunes-hero-test.vercel.app
+- **Live:** https://monetunes-hero-rebuild.vercel.app
 - **Repo:** https://github.com/zeshan0981/monetunes-hero
 
 | Desktop (1440px) | Tablet (820px) | Mobile (390px) |
@@ -38,10 +38,10 @@ Mobile `/`: First Contentful Paint 0.9 s and Largest Contentful Paint 0.9 s (the
 
 ## SEO proof
 
-Open `view-source:https://monetunes-hero-test.vercel.app/pricing`. The title, description, canonical and Open Graph/Twitter tags for the pricing page are in the HTML the server sends, before any JavaScript runs.
+Open `view-source:https://monetunes-hero-rebuild.vercel.app/pricing`. The title, description, canonical and Open Graph/Twitter tags for the pricing page are in the HTML the server sends, before any JavaScript runs.
 
 ```sh
-$ curl -s https://monetunes-hero-test.vercel.app/pricing | grep "<title>"
+$ curl -s https://monetunes-hero-rebuild.vercel.app/pricing | grep "<title>"
     <title>Pricing: Commission-Based Royalty Recovery | Monetunes</title>
 ```
 
@@ -62,7 +62,7 @@ Measured on the live homepage on 14 December 2026 with Lighthouse and [PageSpeed
 
 1. **Every marketing page shares the homepage title and share preview.**
    - **Evidence:** the ~150 pages in `sitemap-pages.xml` (pricing, every blog post, use-case pages) all send Google and link previews the homepage title and description.
-   - **Fix:** prerender each page's own tags at build time, as this demo does: open `view-source:https://monetunes-hero-test.vercel.app/pricing`.
+   - **Fix:** prerender each page's own tags at build time, as this demo does: open `view-source:https://monetunes-hero-rebuild.vercel.app/pricing`.
 
 2. **The homepage is heavy and slower than it should be on phones.**
    - **Evidence:** it downloads 6.4 MB, mostly full-size artist photos (one 3644px JPEG alone is 2.1 MB) and 1080px logo PNGs; Lighthouse Performance ranges from 72 to 86 between runs, with the main content appearing at up to 3.1 s, about 1 MB of possible image savings and ~370 KB of JavaScript the page never uses.
