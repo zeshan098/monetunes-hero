@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: 0 0% 4%;
+    --surface-1: 0 0% 8%;
+    --surface-2: 0 0% 10%;
+    --fg-primary: 0 0% 98%;
+    --fg-secondary: 0 0% 72%;
+    --fg-muted: 0 0% 50%;
+    --accent-brand: 351 78% 47%;
+    --accent-brand-press: 351 78% 38%;
+    /* Brand red lifted to pass WCAG AA (4.5:1) for small text on the dark canvas. */
+    --accent-brand-text: 352 82% 60%;
+  }
+
+  /* Arial/Liberation Sans scaled to Inter's metrics, so the swap to Inter causes no layout shift. */
+  @font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+    ascent-override: 90.49%;
+    descent-override: 22.56%;
+    line-gap-override: 0%;
+    size-adjust: 107.06%;
+  }
+
+  html {
+    @apply bg-canvas text-fg-primary antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-canvas font-sans;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-fg-primary;
+  }
+}
