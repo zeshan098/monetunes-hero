@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fillTemplate } from './template.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -29,9 +30,7 @@ function outputFile(urlPath) {
 
 async function writePage(template, preloads, urlPath) {
   const { html, head } = render(urlPath);
-  const page = template
-    .replace('<!--app-head-->', `${head}\n    ${preloads}`)
-    .replace('<!--app-html-->', html);
+  const page = fillTemplate(template, { head: `${head}\n    ${preloads}`, html });
   const file = outputFile(urlPath);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, page);
@@ -44,9 +43,6 @@ function sitemap(paths) {
 }
 
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
-if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {
-  throw new Error('dist/index.html is missing the <!--app-head--> or <!--app-html--> placeholder');
-}
 
 const preloads = await fontPreloadTags();
 const paths = PRERENDER_PAGES.map((page) => page.path);
