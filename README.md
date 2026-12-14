@@ -2,40 +2,46 @@
 
 A rebuild of the [monetunes.com](https://www.monetunes.com) homepage hero, written to drop into the Monetunes codebase: React 18, TypeScript, Vite, Tailwind CSS 3, Radix UI, Framer Motion, React Router 6 and react-helmet-async, the same versions the live bundle ships.
 
-- **Live:** https://monetunes-hero-rebuild.vercel.app
+- **Live:** https://monetunes-hero-test.vercel.app
 - **Repo:** https://github.com/zeshan0981/monetunes-hero
 
-| Desktop (1440px) | Mobile (375px) |
-| --- | --- |
-| ![Desktop hero](docs/screenshots/desktop.png) | <img src="docs/screenshots/mobile.png" alt="Mobile hero" width="320"> |
+| Desktop (1440px) | Tablet (820px) | Mobile (390px) |
+| --- | --- | --- |
+| ![Desktop hero](docs/screenshots/desktop.png) | ![Tablet hero](docs/screenshots/tablet.png) | ![Mobile hero](docs/screenshots/mobile.png) |
 
-Live site on the left, this rebuild on the right:
+## Before and after
 
-![Live site and rebuild side by side at 1440px](docs/screenshots/side-by-side-1440.png)
-![Live site and rebuild side by side at 375px](docs/screenshots/side-by-side-375.png)
+**Desktop** matches the live site: at 1440 and 1280px every hero element (logo, nav links, heading, subtitle, input, buttons, diagram, logo strip) sits at the same position and size, measured element by element in a headless browser.
 
-At 1440, 1280, 768 and 375px every hero element (logo, nav links, heading, subtitle, input, buttons, diagram, logo strip) sits at the same position and size as on the live site, measured element by element in a headless browser.
+![Live site and rebuild at 1440px](docs/screenshots/before-after-1440.png)
+
+**Tablet** fixes the live layout, where the headline breaks over four lines in a narrow column and the diagram shrinks into the corner. Here the copy runs full width with the headline on two lines and the search on one row, and the diagram sits centred below it at a readable size with clearly visible lines.
+
+![Live site and rebuild at 820px](docs/screenshots/before-after-820.png)
+
+**Mobile** brings back a compact diagram under the buttons, so phones also see the societies flowing into Monetunes, and removes the large empty gaps above the headline and below the buttons.
+
+![Live site and rebuild at 390px](docs/screenshots/before-after-390.png)
 
 ## Lighthouse
 
-[PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-monetunes-hero-rebuild-vercel-app/oai6u6rrsoi2tpwjonk4s9?form_factor=mobile), mobile, run on Google's servers on 14 December 2026: **Performance 100, Accessibility 100, Best Practices 100, SEO 100** (First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0).
+[PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-monetunes-hero-test-vercel-app/irirjwfi1qefm8u4um9s6j?form_factor=mobile), mobile, run on Google's servers on 14 December 2026: **Performance 100, Accessibility 100, Best Practices 100, SEO 100** (First Contentful Paint 0.9 s, Largest Contentful Paint 0.9 s, Total Blocking Time 0 ms, Cumulative Layout Shift 0).
 
 Lighthouse 13.8 CLI against the production URL, default mobile settings (simulated slow 4G, 4x CPU slowdown), same day:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| `/` mobile (4 runs) | 100, 100, 100, 99 | 100 | 100 | 100 |
+| `/` mobile (3 runs) | 99, 100, 100 | 100 | 100 | 100 |
 | `/` desktop | 100 | 100 | 100 | 100 |
-| `/pricing` mobile | 100 | 100 | 100 | 100 |
 
-Mobile `/`: First Contentful Paint 0.9–1.2 s, Largest Contentful Paint 0.9–1.2 s (the headline text), Total Blocking Time 80–90 ms, Cumulative Layout Shift 0 in every run. The 99 was the run where the first paint took 1.2 s on the network.
+Mobile `/`: First Contentful Paint 0.9 s and Largest Contentful Paint 0.9 s (the headline text) in every run, Total Blocking Time 80–100 ms, Cumulative Layout Shift 0.
 
 ## SEO proof
 
-Open `view-source:https://monetunes-hero-rebuild.vercel.app/pricing`. The title, description, canonical and Open Graph/Twitter tags for the pricing page are in the HTML the server sends, before any JavaScript runs.
+Open `view-source:https://monetunes-hero-test.vercel.app/pricing`. The title, description, canonical and Open Graph/Twitter tags for the pricing page are in the HTML the server sends, before any JavaScript runs.
 
 ```sh
-$ curl -s https://monetunes-hero-rebuild.vercel.app/pricing | grep "<title>"
+$ curl -s https://monetunes-hero-test.vercel.app/pricing | grep "<title>"
     <title>Pricing: Commission-Based Royalty Recovery | Monetunes</title>
 ```
 
@@ -68,8 +74,8 @@ npm run typecheck
 
 - **Nav.** Desktop links with a Radix navigation menu for Use Cases. Below 1024px the links move into a Radix dialog: focus stays inside it, Escape closes it and focus returns to the menu button. The header turns solid with a blur once you scroll.
 - **Search.** A real form with a screen-reader label. Enter submits. Empty input shows a short inline hint. Spotify artist links and `spotify:artist:` URIs are told apart from plain names, and other Spotify links (tracks, albums) get a hint. A valid search shows "Searching for …" with a "Demo · nothing is sent" tag; there is no backend.
-- **Hub diagram.** Inline SVG using the live diagram's geometry. The lines draw in once, red pulses travel from each society into the tile and ring it as they land, and the nodes float a few pixels. It is `aria-hidden`; the logo strip below carries the text alternatives.
-- **Logo strip.** Scrolls slowly, pauses on hover, and has a pause button so keyboard and screen-reader users can stop it too.
+- **Hub diagram.** Inline SVG using the live diagram's geometry. The lines draw in once, red pulses travel from each society into the tile and ring it as they land, and the nodes float a few pixels. Below desktop size it sits under the copy, with heavier lines so the flow stays visible when small. It is `aria-hidden`; the logo strip below carries the text alternatives.
+- **Logo strip.** Every logo is transparent, one grey and one height. Scrolls slowly, pauses on hover, and has a pause button so keyboard and screen-reader users can stop it too.
 - **Reduced motion.** With `prefers-reduced-motion` nothing moves and everything is fully visible from the first frame.
 
 Performance choices:
@@ -78,7 +84,7 @@ Performance choices:
 - The line draw-in runs in CSS, so it starts at first paint without waiting for JavaScript.
 - Framer Motion runs through `LazyMotion` with `domAnimation` loaded as a separate chunk after hydration.
 - Inter is self-hosted with `@fontsource/inter` (no Google Fonts). A fallback face scaled to Inter's measurements means the font swap doesn't move anything.
-- The logo is a 5 KB inline SVG traced from the live site's 1920px PNG. Society logos are 160px WebP files with fixed width and height, 37 KB in total.
+- The logo is a 5 KB inline SVG traced from the live site's 1920px PNG. Strip logos are trimmed WebP files at one height with their real width and height set, about 33 KB for all twelve; a test checks each file against its declared size.
 - `vercel.json` caches hashed assets for a year and sets a Content Security Policy and other security headers.
 
 ## Dropping this into your codebase
@@ -105,6 +111,8 @@ Two additions to your tokens: `--accent-brand-text` (see below) and the `Inter F
 
 ## Differences from the live site, and why
 
+- **Tablet and mobile layout.** Desktop matches the live site; below 1024px the layout is reworked as described in [Before and after](#before-and-after).
+- **Logo strip.** The live strip shows logos at different sizes, and AACIMH as a solid block. Here every logo is trimmed, transparent, one grey and one height; AACIMH's filled square is drawn as an outline to match the line style of the others. The two widest wordmarks (AKM, Albautor) are capped in width so they don't dominate.
 - **"Free Royalty Calculator" red is slightly lighter.** The live red on the dark header is about 3.8:1 contrast, below the 4.5:1 WCAG AA minimum for 14px text. This uses `--accent-brand-text` (about 5:1) for small red text only. Large red text such as "owed" keeps the exact brand red.
 - **Right-hand middle node is JASRAC, not SESAC.** The brief lists SESAC, but the live diagram shows JASRAC, so the rebuild matches the live site. To switch, change one entry in `src/config/societies.ts` and add the logo.
 - **Glowing tile border.** The brief asks for a glowing red border. The live tile only shows a ring while a pulse lands, so a soft static glow and ring were added; the landing rings still play on top.
